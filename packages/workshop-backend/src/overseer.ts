@@ -9953,8 +9953,6 @@ class OverseerClientInterface extends RpcTarget implements Overseer {
     return msg && this.#getChatMessageForClient(msg);
   }
 
-  // Synchronous so subscribeToChat's deliverMessage can issue message() in the same turn as the
-  // metadata()/deleted() calls around it, preserving cross-callback delivery order.
   #getChatMessageForClient(msg: AiChatMessage): AiChatMessage {
     if (msg.type === "action") {
       let record = this.impl.storage.actions.get(msg.actionId);
