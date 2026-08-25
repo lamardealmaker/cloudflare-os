@@ -2498,8 +2498,13 @@ export function matchesActionHistoryFilter(
 
 /** One page of action history from listActions(). */
 export type ActionHistoryPage = {
-  /** Matching records, descending id (creation order, newest first). May be short or empty while
-   * older history remains — absence of `nextBeforeId` is the only terminator. */
+  /**
+   * Matching records, descending id (creation order, newest first).
+   *
+   * Note that an empty list does NOT mean that there are no more pages. It may be that the server
+   * reached the scan limit for one page without finding any matches. Only the absence of
+   * `nextBeforeId` indicates that there are no more pages.
+   */
   entries: ActionLogEntry[];
 
   /** Smallest raw id examined. Pass as `beforeId` for the older page. */
