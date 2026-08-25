@@ -1321,7 +1321,7 @@ export const ACTION_HISTORY_PAGE_DEFAULT_LIMIT = 50;
  * Cap on raw records a single listActions() call examines, so a filtered scan over a huge log
  * stays bounded. Exported for tests.
  */
-export const HISTORY_PAGE_SCAN_CAP = 500;
+export const ACTION_HISTORY_PAGE_SCAN_CAP = 500;
 
 /**
  * Keeps `commandPosition` only if it's a real index into `args`. Anything else becomes undefined,
