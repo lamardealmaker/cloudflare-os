@@ -1315,7 +1315,7 @@ const MAX_FORMAT_REF_NOUN = 128;
 export const PENDING_SCAN_PAGE_SIZE = 256;
 
 /** listActions() entries returned per page. Exported for tests. */
-export const HISTORY_PAGE_DEFAULT_LIMIT = 50;
+export const ACTION_HISTORY_PAGE_DEFAULT_LIMIT = 50;
 
 /**
  * Cap on raw records a single listActions() call examines, so a filtered scan over a huge log
