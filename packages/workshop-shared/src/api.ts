@@ -1771,10 +1771,6 @@ export interface Overseer extends RpcTarget {
    * Page size is a server constant, and the server also caps the raw records examined per call,
    * so a filtered page may be short or even empty while older history remains: absence of
    * `nextBeforeId` is the only terminator.
-   *
-   * A page reflects call-time state: a record resolved between pages stops appearing in later
-   * "pending" pages (and starts appearing in resolved ones); an action subscription carries its
-   * resolution as a live update.
    */
   listActions(options?: {beforeId?: number, filter?: ActionHistoryFilter})
       : Promise<ActionHistoryPage>;
